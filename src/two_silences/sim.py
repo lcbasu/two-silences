@@ -6,7 +6,7 @@ which is how the organisers define share_added_vessel. Priors are fixed here, be
 
 import numpy as np
 
-from .bands import FREQ
+from .bands import FREQ, N_BANDS, N_MINUTES
 
 PRIOR = dict(p_zero=0.30, snr_db=(-25.0, 15.0), tilt=(-0.8, 0.8), jitter_db=1.5, stretch=(0.6, 2.0))
 
@@ -16,16 +16,16 @@ def place(traj, rng, stretch):
     m = len(traj)
     k = max(2, round(m * rng.uniform(*stretch)))
     src = np.linspace(0, m - 1, k)
-    t = np.stack([np.interp(src, np.arange(m), traj[:, b]) for b in range(25)], axis=1)
-    out = np.zeros((15, 25), np.float64)
-    if k >= 15:
-        s = rng.integers(0, k - 14)
-        out[:] = t[s : s + 15]
+    t = np.stack([np.interp(src, np.arange(m), traj[:, b]) for b in range(N_BANDS)], axis=1)
+    out = np.zeros((N_MINUTES, N_BANDS), np.float64)
+    if k >= N_MINUTES:
+        s = rng.integers(0, k - N_MINUTES + 1)
+        out[:] = t[s : s + N_MINUTES]
     else:
-        start = rng.integers(-k + 2, 15 - 1)  # may be cut at either edge
+        start = rng.integers(-k + 2, N_MINUTES - 1)  # may be cut at either edge
         for i in range(k):
             j = start + i
-            if 0 <= j < 15:
+            if 0 <= j < N_MINUTES:
                 out[j] = t[i]
     return out
 
@@ -33,7 +33,7 @@ def place(traj, rng, stretch):
 def simulate(n, bg, trajs, rng, prior=PRIOR, bg_idx=None, tr_idx=None):
     bg_idx = np.arange(len(bg)) if bg_idx is None else bg_idx
     tr_idx = np.arange(len(trajs)) if tr_idx is None else tr_idx
-    X = np.empty((n, 15, 25), np.float32)
+    X = np.empty((n, N_MINUTES, N_BANDS), np.float32)
     y = np.zeros(n, np.float32)
     src = np.empty(n, np.int64)
     for i in range(n):
@@ -47,7 +47,7 @@ def simulate(n, bg, trajs, rng, prior=PRIOR, bg_idx=None, tr_idx=None):
             continue
         P = place(np.nan_to_num(trajs[rng.choice(tr_idx)], nan=0.0), rng, prior["stretch"])
         P *= (FREQ / 1000.0) ** rng.uniform(*prior["tilt"])
-        P *= 10 ** (rng.normal(0, prior["jitter_db"], 25) / 10)
+        P *= 10 ** (rng.normal(0, prior["jitter_db"], N_BANDS) / 10)
         P = np.where(ok, P, 0.0)
         if P.sum() <= 0:
             X[i] = W

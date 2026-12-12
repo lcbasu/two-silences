@@ -1,6 +1,6 @@
 """Cut real South African recordings into 15-minute background windows (15 minutes x 25 bands, dB).
 
-A window is 15 consecutive whole minutes (duration 55-65 s, gaps <= 90 s) from one recorder.
+A window is 15 consecutive whole-minute observations (duration 55-65 s, gaps <= 3 h) from one recorder.
 Windows never overlap; at most `max_per_station` per station so big stations do not dominate.
 
 usage: python -m two_silences.background [max_per_station]
@@ -15,13 +15,16 @@ import pandas as pd
 from .bands import COLS, N_MINUTES
 
 MIN_FINITE = 0.8  # keep windows with at most 20% missing cells
+# Duty-cycled recorders (e.g. 12 min on, 48 min off) still form windows: the organisers state that
+# "minute positions are relative to the window, not observation timestamps". Longer gaps end a run.
+MAX_GAP_S = 3 * 3600
 
 
 def window_starts(t: pd.Series, dur: pd.Series) -> np.ndarray:
     """Row indices where a run of N_MINUTES consecutive whole minutes starts (non-overlapping)."""
     t = pd.to_datetime(t)
     secs = (t - t.iloc[0]).dt.total_seconds().to_numpy()  # unit-safe: pandas 3 stores microseconds
-    runs = np.cumsum(np.diff(secs, prepend=secs[0] - 60) > 90)
+    runs = np.cumsum(np.diff(secs, prepend=secs[0] - 60) > MAX_GAP_S)
     starts: list[int] = []
     for run in np.unique(runs):
         idx = np.flatnonzero(runs == run)

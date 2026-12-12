@@ -14,7 +14,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 
 from .bands import N_BANDS, N_MINUTES
 from .features import feats, physics_share
-from .sim import simulate
+from .sim import PRIOR, simulate
 
 N_FOLDS = 5
 N_VALID = 6000
@@ -32,7 +32,7 @@ def rmse(p: np.ndarray, y: np.ndarray) -> float:
     return float(np.sqrt(np.mean((p - y) ** 2)))
 
 
-def cross_validate(bg, st, trajs, uid, n: int, rng: np.random.Generator) -> list[dict]:
+def cross_validate(bg, st, trajs, uid, n: int, rng: np.random.Generator, fx=feats, prior=PRIOR) -> list[dict]:
     """Each fold holds out ~2 stations and 20% of passage clips; the score is 1 - RMSE."""
     st_folds = np.array_split(rng.permutation(np.unique(st)), N_FOLDS)
     uid_folds = np.array_split(rng.permutation(np.unique(uid)), N_FOLDS)
@@ -40,9 +40,9 @@ def cross_validate(bg, st, trajs, uid, n: int, rng: np.random.Generator) -> list
     for k in range(N_FOLDS):
         tr_b, va_b = np.flatnonzero(~np.isin(st, st_folds[k])), np.flatnonzero(np.isin(st, st_folds[k]))
         tr_t, va_t = np.flatnonzero(~np.isin(uid, uid_folds[k])), np.flatnonzero(np.isin(uid, uid_folds[k]))
-        x_tr, y_tr, _ = simulate(n // 2, bg, trajs, rng, bg_idx=tr_b, tr_idx=tr_t)
-        x_va, y_va, _ = simulate(N_VALID, bg, trajs, rng, bg_idx=va_b, tr_idx=va_t)
-        p = np.clip(fit(feats(x_tr), y_tr).predict(feats(x_va)), 0, 1)
+        x_tr, y_tr, _ = simulate(n // 2, bg, trajs, rng, prior=prior, bg_idx=tr_b, tr_idx=tr_t)
+        x_va, y_va, _ = simulate(N_VALID, bg, trajs, rng, prior=prior, bg_idx=va_b, tr_idx=va_t)
+        p = np.clip(fit(fx(x_tr), y_tr).predict(fx(x_va)), 0, 1)
         res.append({
             "fold": k,
             "held_stations": [str(s) for s in st_folds[k]],
@@ -50,7 +50,7 @@ def cross_validate(bg, st, trajs, uid, n: int, rng: np.random.Generator) -> list
             "physics": 1 - rmse(np.clip(physics_share(x_va, 10), 0, 1), y_va),
             "constant": 1 - rmse(np.full_like(y_va, y_va.mean()), y_va),
         })  # fmt: skip
-        print(json.dumps(res[-1]))
+        print(json.dumps(res[-1]), flush=True)
     return res
 
 

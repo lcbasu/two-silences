@@ -83,7 +83,7 @@ def test_minute_band_power_conserves_white_noise_power():
 
 def test_window_starts_respect_gaps_and_do_not_overlap():
     t = pd.Series(pd.date_range("2024-01-01", periods=40, freq="60s"))
-    t.iloc[20:] += pd.Timedelta(minutes=10)  # a gap after minute 20
+    t.iloc[20:] += pd.Timedelta(hours=4)  # a gap longer than MAX_GAP_S after minute 20
     s = window_starts(t, pd.Series(np.full(40, 60)))
     assert list(s) == [0, 20]
 
@@ -109,3 +109,13 @@ def test_cross_validation_runs_end_to_end_on_a_tiny_world(world):
     res = cross_validate(bg, st, trajs + trajs + trajs[:1], np.array(["a", "b", "c", "d", "e", "f", "g"]), 400,
                          np.random.default_rng(0))  # fmt: skip
     assert len(res) == 5 and all(0 <= r["constant"] <= 1 for r in res)
+
+
+def test_bootstrap_difference_and_band_level():
+    from two_silences.events import band_db, boot
+
+    rng = np.random.default_rng(0)
+    diff, (lo, hi) = boot(np.full(10, 0.2), np.full(12, 0.5), rng, n=200)
+    assert diff == pytest.approx(0.3) and lo == pytest.approx(0.3) and hi == pytest.approx(0.3)
+    w = np.full((2, N_MINUTES, N_BANDS), 60.0, np.float32)
+    assert band_db(w, [0, 1])[0] == pytest.approx(60 + 10 * np.log10(2))
