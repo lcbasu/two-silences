@@ -189,3 +189,12 @@ export function sampleErrorView(message: string): string {
     `${escapeHtml(message)} Reload the page to try again; uploading your own WAV still works.</div></div>`
   );
 }
+
+/**
+ * The upload view, top to bottom: the drop zone, then any error for the latest file, then the last
+ * file that converted. The drop zone stays first so choosing another file never means scrolling past
+ * an old result, and an error is never shown under a result it does not belong to.
+ */
+export function uploadView(uploaded: Recording | null, error: UploadError | null): string {
+  return [uploadIntroView(), error === null ? "" : uploadErrorView(error), uploaded === null ? "" : recordingView(uploaded)].join("");
+}

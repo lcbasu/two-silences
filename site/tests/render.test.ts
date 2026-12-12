@@ -16,6 +16,8 @@ import {
   recordingView,
   sampleListItems,
   uploadErrorView,
+  uploadView,
+  WAV_INPUT_ID,
 } from "../src/render/tryViews";
 
 function matrix(minutes: number, value = 1e-6): Float64Array[] {
@@ -209,5 +211,22 @@ describe("public-data rule", () => {
     const text = [kpisView(VALIDATION), validationPanelView(VALIDATION), loudnessFactView()].join(" ");
     expect(text).toContain("South African minutes on this site");
     expect(text).not.toMatch(/Richards Bay|Algoa|St Croix/);
+  });
+});
+
+describe("upload view order (regression: stale result above a new error)", () => {
+  const error = { code: "too-short", fileName: "b.wav", detail: "lasts 30.0 s." } as const;
+
+  it("puts the drop zone first, then the error, then the last converted file", () => {
+    const html = uploadView(recording({ title: "a.wav" }), error);
+    expect(html.indexOf("Upload your own file")).toBeLessThan(html.indexOf("This file was not read"));
+    expect(html.indexOf("This file was not read")).toBeLessThan(html.indexOf("a.wav"));
+  });
+
+  it("shows only the drop zone before any file", () => {
+    const html = uploadView(null, null);
+    expect(html).toContain("Upload your own file");
+    expect(html).not.toContain("This file was not read");
+    expect(html).toContain(WAV_INPUT_ID);
   });
 });

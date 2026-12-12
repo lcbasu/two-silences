@@ -12,8 +12,7 @@ import {
   recordingView,
   sampleErrorView,
   sampleListItems,
-  uploadErrorView,
-  uploadIntroView,
+  uploadView,
   WAV_INPUT_ID,
 } from "../render/tryViews";
 import { requireElement } from "./dom";
@@ -44,11 +43,7 @@ function showUpload(): void {
     main.innerHTML = loadingView(progress);
     return;
   }
-  const parts: string[] = [];
-  if (uploaded !== null) parts.push(recordingView(uploaded));
-  parts.push(uploadIntroView());
-  if (uploadError !== null) parts.push(uploadErrorView(uploadError));
-  main.innerHTML = parts.join("");
+  main.innerHTML = uploadView(uploaded, uploadError);
 }
 
 function render(): void {
@@ -90,6 +85,7 @@ function finish(current: Worker): void {
 }
 
 function convert(file: File): void {
+  uploaded = null; // a new file replaces the old result, whether or not it converts
   uploadError = checkUploadFile(file);
   if (uploadError !== null) {
     refreshUpload();
