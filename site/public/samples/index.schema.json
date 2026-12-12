@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://two-silences.pages.dev/samples/index.schema.json",
+  "title": "Two Silences sample index",
+  "description": "The sample passage files the Try page lists, in display order. The first one is shown on the home page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "samples"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}\\.json$" }
+    }
+  }
+}
