@@ -66,12 +66,25 @@ def main() -> None:
         f"<td>{'below floor' if fl[r['station']]['floor'] is None else format(fl[r['station']]['floor'], '.2f')}</td></tr>"
         for r in rep["stations"]
     )
+    diffs = [e["share_diff_B_minus_A"] for e in events if e.get("share_diff_B_minus_A")]
+    floors = [r["floor"] for r in rep["floor"] if r["floor"] is not None]
+    n_pos = sum(d[0] > 0 for d in diffs)
+    ev_interp = (
+        f"{n_pos} of {len(diffs)} differences point in the predicted direction (a one-sided sign test gives "
+        f"p = {0.5**n_pos if n_pos == len(diffs) else float('nan'):.3f}); "
+        f"{sum(d[1][0] > 0 for d in diffs)} of {len(diffs)} intervals exclude zero. "
+        f"The largest difference, {max(abs(d[0]) for d in diffs):.3f}, is far below the per-station detection floors "
+        f"of {min(floors):.2f}–{max(floors):.2f} (Section 4): on raw recordings the model's mean activity is only "
+        f"{min(r['activity'] for r in rep['stations']):.3f}–{max(r['activity'] for r in rep['stations']):.3f}, so these "
+        "tests could only have detected a drop several times larger than any we measured. We read this as an "
+        "honest null set by sensitivity, not as evidence that the events left no acoustic trace."
+    )
     html = (ROOT / "writeup" / "template.html").read_text().format(
         cv_mean=f"{mean('score'):.4f}", phys_mean=f"{mean('physics'):.4f}", const_mean=f"{mean('constant'):.4f}",
         cv_rows=cv_rows, abl_rows=abl_rows or "<tr><td colspan=2>not run</td></tr>", ev_rows=ev_rows, st_rows=st_rows,
         fig_cv=img("fig_cv.png"), fig_p1=img("fig_event_P1.png"), fig_p2a=img("fig_event_P2A.png"),
         fig_p2b=img("fig_event_P2B.png"), fig_st=img("fig_stations.png"),
-        prereg_commit=PREREG["commit"], prereg_pushed=PREREG["pushed"],
+        prereg_commit=PREREG["commit"], prereg_pushed=PREREG["pushed"], ev_interp=ev_interp,
     )  # fmt: skip
     BUILD.mkdir(parents=True, exist_ok=True)
     (BUILD / "two-silences.html").write_text(html)

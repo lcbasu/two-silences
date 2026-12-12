@@ -46,6 +46,7 @@ ul {{ margin: 0 0 2mm; padding-left: 5mm; }}
 <h2>3. Two known silences (pre-registered)</h2>
 <p>A model that has learned loudness would follow received energy and wind. A model that has learned ships should drop when ships stop and nature does not. Before applying the model to these periods we committed two predictions (<code>prereg/PREREGISTRATION.md</code>, commit <code>{prereg_commit}</code>): activity is lower during (P1) the Transnet port strike at Richards Bay, 6–20 October 2022, and (P2) the suspension of ship-to-ship bunkering in Algoa Bay, seen at St Croix Island on two recorders. Differences are period B minus period A; positive values mean less activity in the quiet period A. Intervals are 95% day-block bootstrap intervals.</p>
 <table><tr><th></th><th>Test</th><th>A (quiet)</th><th>B (busy)</th><th>Model share B−A</th><th>Energy 63–251 Hz, dB</th><th>Wind 2–8 kHz, dB</th><th>Outcome</th></tr>{ev_rows}</table>
+<p>{ev_interp}</p>
 <figure>{fig_p1}<figcaption>Figure 2. P1, Richards Bay recorder 7005: model share, received-energy baseline and wind control by day.</figcaption></figure>
 <figure>{fig_p2a}<figcaption>Figure 3. P2, switch A: St Croix recorder URN.StCroix, active vs halt, same calendar months.</figcaption></figure>
 <figure>{fig_p2b}<figcaption>Figure 4. P2, switch B: St Croix recorder URN_8321, halt vs resumed, month-matched.</figcaption></figure>

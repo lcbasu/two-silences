@@ -17,6 +17,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -84,9 +85,12 @@ def fig_events(events_daily: pd.DataFrame, events: list[dict]) -> None:
         for ax, (c, lab) in zip(axes, cols, strict=True):
             for per, g in d.groupby("period"):
                 colour = ACCENT if per == ev["A"]["label"] else MUTED
-                ax.plot(g.day, g[c], "o-", ms=2.5, lw=0.8, color=colour, label=per)
+                g = g.set_index("day")[[c]].asfreq("D")  # missing days become gaps, never bridged by a line
+                ax.plot(g.index, g[c], "o-", ms=2.5, lw=0.8, color=colour, label=per)
             ax.set_ylabel(lab, fontsize=7)
         axes[0].legend(frameon=False, fontsize=7, loc="upper right")
+        axes[-1].xaxis.set_major_locator(mdates.AutoDateLocator(maxticks=8))
+        axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%d %b %Y"))
         diff = ev.get("share_diff_B_minus_A")
         title = ev["name"]
         if diff:
