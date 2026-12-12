@@ -28,6 +28,15 @@ in two ways:
    strike at Richards Bay, and the 2023–2025 suspension of ship-to-ship bunkering near St Croix Island.
    A model that has learned ships, not loudness, should see both silences.
 
+## Demo
+
+<p align="center">
+  <!-- link added at release: point this at the GitHub Release asset two-silences-demo.mp4 (or the YouTube upload) -->
+  <a href="https://github.com/lcbasu/two-silences/releases"><img src="film/thumbnail.png" alt="Two Silences, the two-minute demo film" width="720"></a><br>
+  <sub>Two minutes, captioned (<a href="film/two-silences.srt">.srt</a>). Video link added at release. Public material only: the demo site,
+  public VTUAD recordings and the method; no South African data or results. Source in <a href="film/">film/</a>.</sub>
+</p>
+
 ## How it works
 
 ```text

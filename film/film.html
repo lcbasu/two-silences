@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two Silences · telling ship noise from sea noise</title>
+<style>
+/* The demo site's own type and colours (site/src/styles.css). */
+@font-face { font-family: "Serif"; src: url(assets/fonts/serif.woff2); font-weight: 200 900; }
+@font-face { font-family: "Plex"; src: url(assets/fonts/plex-400.woff2); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(assets/fonts/plex-500.woff2); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(assets/fonts/plex-600.woff2); font-weight: 600; }
+@font-face { font-family: "Mono"; src: url(assets/fonts/mono-400.woff2); font-weight: 400; }
+:root {
+  --paper: #f7f4ec; --paper-2: #f3efe5; --paper-3: #efe9db; --ink: #17140c; --ink2: #4a4538; --ink3: #7a7466;
+  --rule: #e4dfd3; --rule-2: #ddd6c6; --pet: #0b4f5c; --deep: #072a31; --foam: #cfe3e2;
+  --serif: "Serif", Georgia, serif; --sans: "Plex", sans-serif; --mono: "Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: var(--paper); will-change: opacity, transform; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+
+/* camera over an exact screenshot of the demo site, in a plain browser window */
+.cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.win { width: 1600px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--rule-2), 0 50px 110px -50px rgb(23 20 12 / 0.45); }
+.win .bar { height: 40px; background: var(--paper-3); display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--rule-2); }
+.win .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--rule-2); }
+.win .bar span { margin-left: 18px; font-size: 14px; color: var(--ink3); background: var(--paper); border-radius: 7px; padding: 4px 14px; }
+.win img { display: block; width: 1600px; }
+.plate img { display: block; }
+.plate { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule-2), 0 50px 110px -50px rgb(23 20 12 / 0.45); }
+
+/* captions that name the source of what is on screen */
+.cap { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); white-space: nowrap; font-size: 22px; color: var(--ink2); background: rgb(247 244 236 / 0.94); border: 1px solid var(--rule-2); border-radius: 999px; padding: 10px 24px; opacity: 0; }
+.cap b { font-weight: 600; color: var(--ink); }
+.hl { position: absolute; border-radius: 16px; box-shadow: 0 0 0 4px var(--pet), 0 0 0 14px rgb(11 79 92 / 0.12); opacity: 0; pointer-events: none; }
+
+/* 1 hook: the bay at night */
+#s-hook { background: var(--deep); color: #fff; }
+#hook-art { position: absolute; inset: 0; }
+#hook-stat { position: absolute; left: 150px; top: 560px; width: 900px; }
+#hook-stat b { display: block; font: 400 230px/0.9 var(--serif); letter-spacing: -0.05em; color: #fff; font-variant-numeric: tabular-nums; }
+#hook-stat span { display: block; font-size: 34px; line-height: 1.4; color: rgb(255 255 255 / 0.86); margin-top: 26px; }
+#hook-stat small { display: block; font-size: 21px; color: rgb(255 255 255 / 0.55); margin-top: 22px; }
+#hook-kicker { position: absolute; left: 150px; top: 130px; font-size: 26px; color: var(--foam); letter-spacing: 0.02em; }
+
+/* 2 problem: the four sources */
+.src { position: absolute; font-size: 34px; font-weight: 500; padding: 14px 30px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--rule-2), 0 24px 50px -30px rgb(23 20 12 / 0.5); opacity: 0; white-space: nowrap; }
+.src.ship { background: var(--pet); color: #fff; box-shadow: 0 24px 50px -24px rgb(11 79 92 / 0.7); }
+
+/* 3 loud: the 18.6 dB fact as bars */
+#ld-panel { position: absolute; left: 160px; top: 520px; width: 1600px; }
+.lbar { display: grid; grid-template-columns: 420px 1fr 200px; align-items: center; gap: 30px; margin-bottom: 30px; opacity: 0; }
+.lbar .nm { font-size: 30px; font-weight: 500; }
+.lbar .nm small { display: block; font: 400 19px var(--mono); color: var(--ink3); margin-top: 6px; }
+.lbar .tr { height: 54px; border-radius: 10px; background: var(--paper-3); position: relative; overflow: hidden; }
+.lbar .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; }
+.lbar .v { font: 400 46px var(--serif); font-variant-numeric: tabular-nums; }
+#ld-diff { position: absolute; left: 160px; top: 860px; font-size: 26px; color: var(--ink2); opacity: 0; }
+#ld-diff b { font: 400 44px var(--serif); color: var(--pet); margin-right: 14px; }
+#ld-weather { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font: 400 104px/1 var(--serif); letter-spacing: -0.035em; opacity: 0; }
+#ld-weather em { font-style: normal; color: var(--pet); }
+
+/* 4 brand */
+.lock { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 34px; }
+.lock .wm { font: 400 150px/1 var(--serif); letter-spacing: -0.035em; }
+.q { position: absolute; left: 0; right: 0; text-align: center; font-size: 44px; color: var(--ink2); opacity: 0; }
+.q b { color: var(--pet); font-weight: 600; }
+
+/* 6 separate: the mixing step, drawn */
+#sp-mix { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.mixcard { position: absolute; top: 330px; width: 470px; height: 380px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -50px rgb(23 20 12 / 0.45); padding: 30px 32px; opacity: 0; }
+.mixcard b { display: block; font-size: 30px; font-weight: 600; }
+.mixcard span { display: block; font-size: 22px; color: var(--ink3); margin-top: 6px; }
+.mixcard svg { position: absolute; left: 32px; bottom: 34px; }
+.op { position: absolute; top: 470px; font: 400 90px/1 var(--serif); color: var(--ink3); opacity: 0; }
+#sp-title { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 400 76px/1.05 var(--serif); letter-spacing: -0.03em; opacity: 0; }
+#sp-strength { position: absolute; left: 0; right: 0; top: 790px; text-align: center; font-size: 28px; color: var(--ink2); opacity: 0; }
+#sp-strength b { color: var(--pet); font-weight: 600; }
+
+/* 9 pre-registration */
+#pr-card { position: absolute; left: 260px; top: 170px; width: 1400px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px var(--rule), 0 50px 100px -60px rgb(23 20 12 / 0.5); overflow: hidden; opacity: 0; }
+#pr-card .hd { display: flex; align-items: center; gap: 22px; padding: 30px 40px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+#pr-card .sha { font: 400 30px var(--mono); color: var(--pet); background: #e3eeee; padding: 6px 16px; border-radius: 10px; }
+#pr-card .dt { font-size: 26px; color: var(--ink3); margin-left: auto; }
+#pr-card .msg { padding: 34px 40px 10px; font: 400 46px/1.2 var(--serif); letter-spacing: -0.02em; }
+#pr-card .file { padding: 6px 40px 34px; font: 400 22px var(--mono); color: var(--ink3); }
+.rule { display: flex; gap: 26px; align-items: flex-start; padding: 26px 40px; border-top: 1px solid var(--rule); opacity: 0; }
+.rule .n { width: 50px; height: 50px; border-radius: 50%; background: #e3eeee; color: var(--pet); font: 600 24px var(--sans); display: grid; place-items: center; flex: none; }
+.rule b { display: block; font-size: 30px; font-weight: 600; }
+.rule span { display: block; font-size: 23px; color: var(--ink3); margin-top: 4px; }
+
+/* 10 results stay with the organisers */
+#rs-zero { position: absolute; left: 1040px; top: 300px; width: 740px; opacity: 0; }
+#rs-zero b { display: block; font: 400 260px/0.9 var(--serif); color: var(--pet); letter-spacing: -0.05em; }
+#rs-zero span { display: block; font-size: 38px; margin-top: 20px; font-weight: 500; }
+#rs-zero small { display: block; font-size: 25px; color: var(--ink3); margin-top: 14px; line-height: 1.45; }
+
+/* 11 close */
+.line { position: absolute; left: 0; right: 0; text-align: center; font: 400 56px/1.2 var(--serif); letter-spacing: -0.02em; color: var(--ink2); opacity: 0; }
+.cta { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; opacity: 0; }
+.btn { height: 84px; padding: 0 40px; border-radius: 12px; display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 600; }
+.btn.p { background: var(--pet); color: #fff; }
+.btn.o { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule-2); }
+.cmd { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #efe9db; font: 400 25px var(--mono); padding: 22px 34px; border-radius: 12px; opacity: 0; }
+.fine { position: absolute; left: 0; right: 0; text-align: center; font-size: 22px; color: var(--ink3); opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 · hook: Algoa Bay and the penguins -->
+<section class="scene" id="s-hook">
+  <svg id="hook-art" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+  <div id="hook-kicker">Algoa Bay, South Africa</div>
+  <div id="hook-stat"><b id="hook-n">0%</b><span>African penguins at St Croix Island since 2016, as ship-to-ship refuelling grew beside it</span><small>Source: Pichegru et al. 2022, Science of the Total Environment 849:157878</small></div>
+</section>
+
+<!-- 2 · problem: the demo site's hero -->
+<section class="scene" id="s-problem">
+  <div class="cam" id="pb-cam"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Two Silences · demo site</span></div><div style="height:499px;overflow:hidden"><img src="assets/shots/home-top.png"></div></div></div>
+  <div class="src" id="src0">Wind</div><div class="src" id="src1">Waves</div><div class="src" id="src2">Animals</div><div class="src ship" id="src3">Ships</div>
+</section>
+
+<!-- 3 · loudness misleads: the site's 18.6 dB fact -->
+<section class="scene" id="s-loud">
+  <div class="cam" id="ld-cam"><div class="plate"><img src="assets/shots/fact.png" width="1520"></div></div>
+  <div id="ld-panel">
+    <div class="lbar" id="lb0"><div class="nm">No ship within 6 km<small>VTUAD 7e79836d45191f0c</small></div><div class="tr"><i id="lb0i" style="background:#a9a294"></i></div><div class="v" id="lb0v">−57.0</div></div>
+    <div class="lbar" id="lb1"><div class="nm">Cargo ship inside 4 km<small>VTUAD 417721023d40f969</small></div><div class="tr"><i id="lb1i" style="background:var(--pet)"></i></div><div class="v" id="lb1v">−75.6</div></div>
+  </div>
+  <div id="ld-diff"><b>18.6 dB</b>louder with no ship · 200 Hz – 1 kHz band, dB FS, uncalibrated</div>
+  <div id="ld-weather">Counting decibels <em>counts weather.</em></div>
+  <div class="cap" id="ld-cap">Public VTUAD recordings, Strait of Georgia · <b>band_db_200_1k</b> from clip_acoustic_stats.csv</div>
+</section>
+
+<!-- 4 · brand -->
+<section class="scene" id="s-brand">
+  <div class="lock" id="br-lock" style="top:330px"><svg id="br-mark" width="190" height="190" viewBox="0 0 32 32"><path id="br-path" d="M2 16h3l1.6-7 1.6 14 1.6-10 1.2 3h5l1.6-8 1.6 15 1.6-11 1.2 4H30" fill="none" stroke="#0b4f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm" id="br-wm">Two Silences</div></div>
+  <div class="q" id="br-q" style="top:640px">How much of this sound <b>comes from ships?</b></div>
+</section>
+
+<!-- 5 · the Try page, live on a public recording -->
+<section class="scene" id="s-bands">
+  <div class="cam" id="bd-cam"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Two Silences · Try a recording</span></div>
+    <div style="position:relative"><img id="bd-load" src="assets/shots/try-loading.png"><img id="bd-res" src="assets/shots/try-result.png" style="position:absolute;left:0;top:0"></div></div></div>
+  <div class="hl" id="bd-hl"></div>
+  <div class="cap" id="bd-cap"><b>Public VTUAD vessel clip</b> · Ocean Networks Canada, CC BY 4.0 · converted in the browser, as you watch</div>
+</section>
+
+<!-- 6–7 · separate ship from sea, then honest error bars -->
+<section class="scene" id="s-how">
+  <div class="cam" id="hw-cam"><div class="plate"><img src="assets/shots/how.png" width="1600"></div></div>
+  <div id="sp-mix">
+    <div id="sp-title">Quiet sea + a real ship, at a known strength</div>
+    <div class="mixcard" id="mx0" style="left:130px"><b>Quiet sea</b><span>a background window</span><svg width="406" height="200" id="mx0s"></svg></div>
+    <div class="op" id="op0" style="left:640px">+</div>
+    <div class="mixcard" id="mx1" style="left:725px"><b>A real ship passing</b><span>public VTUAD passage</span><svg width="406" height="200" id="mx1s"></svg></div>
+    <div class="op" id="op1" style="left:1235px">=</div>
+    <div class="mixcard" id="mx2" style="left:1320px"><b>The mixture</b><span>its ship share is known</span><svg width="406" height="200" id="mx2s"></svg></div>
+    <div id="sp-strength">The model learns the <b>shape</b> of a passing ship, not just its loudness</div>
+  </div>
+  <div class="hl" id="hw-hl"></div>
+</section>
+
+<!-- 8 · the two silences -->
+<section class="scene" id="s-test">
+  <div class="cam" id="ts-cam"><div class="plate"><img src="assets/shots/silences.png" width="1600"></div></div>
+  <div class="hl" id="ts-hl"></div>
+</section>
+
+<!-- 9 · pre-registered -->
+<section class="scene" id="s-prereg">
+  <div id="pr-card">
+    <div class="hd"><span class="sha">449558b</span><span style="font-size:26px;color:var(--ink2)">lcbasu/two-silences</span><span class="dt">12 Dec 2026 · before any event minute was scored</span></div>
+    <div class="msg">Pre-register the two-silences predictions before scoring event periods</div>
+    <div class="file">prereg/PREREGISTRATION.md</div>
+    <div class="rule" id="rl0"><div class="n">1</div><div><b>Ship activity is lower during each silence</b><span>than in the weeks or months it is compared with</span></div></div>
+    <div class="rule" id="rl1"><div class="n">2</div><div><b>It counts only if the 95 % interval of the difference excludes zero</b><span>by day-block bootstrap, with an energy baseline and a wind band as controls</span></div></div>
+    <div class="rule" id="rl2"><div class="n">3</div><div><b>A failure is reported as a failure</b><span>no prediction dropped or re-specified after scoring</span></div></div>
+  </div>
+</section>
+
+<!-- 10 · results go to the organisers -->
+<section class="scene" id="s-results">
+  <div class="cam" id="rs-cam"><div class="plate"><img src="assets/shots/silences.png" width="1600"></div></div>
+  <div id="rs-zero"><b>0</b><span>South African minutes on the demo site</span><small>The recordings belong to the challenge organisers. The results go to them, in the write-up.</small></div>
+</section>
+
+<!-- 11 · close -->
+<section class="scene" id="s-close">
+  <div class="lock" id="cl-lock" style="top:200px"><svg width="130" height="130" viewBox="0 0 32 32"><path d="M2 16h3l1.6-7 1.6 14 1.6-10 1.2 3h5l1.6-8 1.6 15 1.6-11 1.2 4H30" fill="none" stroke="#0b4f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wm" style="font-size:120px">Two Silences</div></div>
+  <div class="line" id="cl-line" style="top:420px">Public data. Open code. A test written down first.</div>
+  <div class="cmd" id="cl-cmd" style="top:560px">git clone https://github.com/lcbasu/two-silences &amp;&amp; cd two-silences &amp;&amp; uv sync</div>
+  <div class="cta" id="cl-cta" style="top:690px"><div class="btn p"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/lcbasu/two-silences</div></div>
+  <div class="fine" id="cl-fine" style="top:850px">MIT or Apache-2.0 · Audio: Ocean Networks Canada, via VTUAD (Yuan et al.), CC BY 4.0 · Not affiliated with Zindi or the challenge organisers</div>
+</section>
+
+<script src="vo/durations.js"></script>
+<script src="vo/words.js"></script>
+<script src="assets/shots/meta.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

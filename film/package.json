@@ -1,0 +1,9 @@
+{
+  "name": "two-silences-film",
+  "private": true,
+  "type": "module",
+  "description": "The demo film: HTML scenes over exact screenshots of the demo site, rendered frame by frame. ./build.sh",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

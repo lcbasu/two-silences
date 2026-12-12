@@ -1,0 +1,11 @@
+# rendered media, audio and captured screenshots are built, never committed
+node_modules
+out/
+stills/
+vo/
+vo11/
+assets/
+*.mp4
+*.wav
+*.mp3
+!thumbnail.png
