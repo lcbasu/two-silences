@@ -7,6 +7,7 @@ and is never committed (see .gitignore).
 
 import base64
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -21,6 +22,15 @@ def img(name: str, width: str = "100%") -> str:
     if not p.exists():
         return f'<p class="missing">[figure {name} not produced]</p>'
     return f'<img src="data:image/png;base64,{base64.b64encode(p.read_bytes()).decode()}" style="width:{width}">'
+
+
+def floor_text(floor: float | None) -> str:
+    return "below floor" if floor is None else f"{floor:.2f}"
+
+
+def sign_test_p(k: int, n: int) -> float:
+    """One-sided P(at least k of n differences positive) when each sign is a fair coin."""
+    return sum(math.comb(n, i) for i in range(k, n + 1)) / 2**n
 
 
 def verdict(ev: dict) -> str:
@@ -63,19 +73,20 @@ def main() -> None:
         f"<tr><td>{r['station'].split(' ', 1)[1]}</td><td>{r['windows']:,}</td><td>{r['days']}</td>"
         f"<td>{r['activity']:.3f} [{r['ci'][0]:.3f}, {r['ci'][1]:.3f}]</td>"
         f"<td>{fl[r['station']]['rmse']:.3f}</td>"
-        f"<td>{'below floor' if fl[r['station']]['floor'] is None else format(fl[r['station']]['floor'], '.2f')}</td></tr>"
+        f"<td>{floor_text(fl[r['station']]['floor'])}</td></tr>"
         for r in rep["stations"]
     )
     diffs = [e["share_diff_B_minus_A"] for e in events if e.get("share_diff_B_minus_A")]
     floors = [r["floor"] for r in rep["floor"] if r["floor"] is not None]
     n_pos = sum(d[0] > 0 for d in diffs)
+    acts = [r["activity"] for r in rep["stations"]]
     ev_interp = (
         f"{n_pos} of {len(diffs)} differences point in the predicted direction (a one-sided sign test gives "
-        f"p = {0.5**n_pos if n_pos == len(diffs) else float('nan'):.3f}); "
+        f"p = {sign_test_p(n_pos, len(diffs)):.3f}); "
         f"{sum(d[1][0] > 0 for d in diffs)} of {len(diffs)} intervals exclude zero. "
         f"The largest difference, {max(abs(d[0]) for d in diffs):.3f}, is far below the per-station detection floors "
         f"of {min(floors):.2f}–{max(floors):.2f} (Section 4): on raw recordings the model's mean activity is only "
-        f"{min(r['activity'] for r in rep['stations']):.3f}–{max(r['activity'] for r in rep['stations']):.3f}, so these "
+        f"{min(acts):.3f}–{max(acts):.3f}, so these "
         "tests could only have detected a drop several times larger than any we measured. We read this as an "
         "honest null set by sensitivity, not as evidence that the events left no acoustic trace."
     )
