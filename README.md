@@ -52,11 +52,19 @@ Units are **relative acoustic activity**, never calibrated sound pressure.
 
 ```bash
 uv sync
-uv run python -m two_silences.background     # needs the challenge data in data/sa
-uv run python -m two_silences.passages       # needs VTUAD clips in data/vtuad/wav
-uv run python -m two_silences.train --submit
+uv run python -m two_silences.background     # 15-minute windows from the challenge data in data/sa
+uv run python -m two_silences.passages       # VTUAD vessel clips in data/vtuad/wav -> trajectories
+uv run python -m two_silences.train --submit # held-out-station CV, out/model.pkl, out/submission.csv
+uv run python -m two_silences.ablate         # ablations on the same folds
+uv run python -m two_silences.events         # the pre-registered two-silences tests
+uv run python -m two_silences.report         # station activity, detection floors, figures
+uv run python writeup/build.py               # the write-up PDF (organisers only, never committed)
 uv run pytest
 ```
+
+Expected inputs: `data/Test.csv`, `data/sa/acoustics/*.parquet`, `data/sa/stations.csv` from the challenge, and
+`data/vtuad/wav/**/vessel/*.wav` plus `data/vtuad/clip_acoustic_stats.csv` from VTUAD. A full run takes about
+30 minutes on one laptop CPU. Every step uses a fixed seed.
 
 The challenge recordings are not redistributed here; get them from Zindi under the competition rules.
 VTUAD v1.3.2 is on [Zenodo](https://zenodo.org/records/23037895) under CC BY 4.0.
