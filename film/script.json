@@ -1,0 +1,28 @@
+{
+  "voice": "ElevenLabs Rachelle (G3Il95iGz0lclzMySk7L), eleven_v3",
+  "rule": "Public material only: the demo site, public VTUAD recordings, the method and the pre-registration commit. No South African data, figures or results.",
+  "scenes": [
+    {"id": "hook", "tag": "serious", "line": "In Algoa Bay, South Africa, ships now refuel each other at sea. Since that began, the African penguins of Saint Croix Island have fallen by about eighty-five percent.",
+     "shows": "The bay at dusk as line art; -85% with its source, Pichegru et al. 2022."},
+    {"id": "problem", "tag": "concerned", "line": "Hydrophones listen to the bay. But a microphone in the sea hears everything at once. Wind, waves, animals, and ships.",
+     "shows": "The demo site's hero: the hydrophone drawing and the headline."},
+    {"id": "loud", "tag": "intrigued", "line": "And loud doesn't mean busy. In two public recordings, the one with no ship nearby is eighteen point six decibels louder than the one with a cargo ship close by. Counting decibels counts weather.",
+     "shows": "The site's 18.6 dB fact, VTUAD band_db_200_1k: -57.0 vs -75.6 dB FS."},
+    {"id": "brand", "tag": "warm", "line": "Two Silences asks a better question. How much of this sound comes from ships?",
+     "shows": "The Two Silences mark and wordmark."},
+    {"id": "bands", "tag": "calm", "line": "Every minute becomes twenty-five frequency bands. Here's a public recording from Canada's Strait of Georgia, converted right in the browser. Watch the ship's sound rise in the low bands.",
+     "shows": "The site's Try page converting VTUAD vessel clip 14.wav live; the band levels jump at minute 3."},
+    {"id": "separate", "tag": "confident", "line": "To separate ship from sea, we mix real ship recordings into quiet sea at known strengths. So the model learns the shape of a passing ship, not just its loudness.",
+     "shows": "How it works, step 2: ship rises and falls, wind stays flat."},
+    {"id": "honest", "tag": "reassuring", "line": "Every window gets a ship share, from zero to one. Averages carry ninety-five percent intervals. And below a station's detection floor, it says so, instead of guessing.",
+     "shows": "How it works, step 3: intervals and 'below floor'."},
+    {"id": "test", "tag": "confident", "line": "Then, the real test. Twice, ships went quiet on South Africa's coast. A port strike at Richards Bay, and a pause in refuelling beside the penguins.",
+     "shows": "The site's 'Two dates when ships went quiet' section and its timeline."},
+    {"id": "prereg", "tag": "confident", "line": "Before scoring a single minute, we committed what a working model must show. A failure gets reported as a failure.",
+     "shows": "Commit 449558b, 12 Dec 2026, and the prediction rule in words."},
+    {"id": "results", "tag": "calm", "line": "Those recordings belong to the challenge organisers, so the results go to them, in the write-up.",
+     "shows": "Timeline: 13 Dec 2026, write-up to organisers; '0 South African minutes on this site'."},
+    {"id": "close", "tag": "excited", "line": "Two Silences. Public data, open code, and a test written down first. Run it yourself, on GitHub.",
+     "shows": "Mark, wordmark, github.com/lcbasu/two-silences and the run command."}
+  ]
+}

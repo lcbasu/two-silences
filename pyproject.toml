@@ -1,0 +1,44 @@
+[project]
+name = "two-silences"
+version = "0.1.0"
+description = "Separate ship noise from natural ocean noise in South African hydrophone data, and test it against two dated real-world silences."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "Lokesh Basu" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+    "scipy==1.18.1",
+    "scikit-learn==1.10.0",
+    "soundfile==0.14.0",
+    "matplotlib==3.11.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/two_silences"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY", "PD", "RUF"]
+ignore = ["E741", "RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=two_silences --cov-report=term-missing --cov-fail-under=60"
+
+
+[tool.coverage.report]
+exclude_also = ["def main\\(", "if __name__ == .__main__.:"]

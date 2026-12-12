@@ -19,3 +19,17 @@ Output unit: "relative vessel activity" = the model's estimated share of window 
 
 ## What counts as failure
 Any prediction whose CI includes 0, or whose sign is reversed, is reported as a failure with the per-site detection floor (smallest injected passage share the model detects at that station). No prediction will be dropped or re-specified after scoring.
+
+## Simulator variants for the leaderboard (declared 12 Dec 2026, before their public scores)
+
+The first upload (prior A, `sim.PRIOR`) scored 0.691 public, far below the synthetic CV of 0.838, so the
+organisers' mixtures differ from ours in a way they have not disclosed. Allowed by the organisers: choosing
+between complete, pre-declared simulators by public score. No statistic of Test.csv is used to set them.
+
+| Variant | p_zero | added/background energy (dB) | time stretch | Reasoning |
+|---|---|---|---|---|
+| A (submitted) | 0.30 | −25 … +15 | 0.6–2.0 | first guess |
+| B | 0.10 | −10 … +25 | 0.8–1.5 | "controlled additions" built so every model can be scored suggest audible passages, mostly present |
+
+The final two selections will be the best of A and B on the public board plus A (the variant the write-up
+analyses), whatever B scores.

@@ -1,0 +1,9 @@
+{
+  "$schema": "./index.schema.json",
+  "schemaVersion": 1,
+  "samples": [
+    "synthetic-cargo.json",
+    "synthetic-background.json",
+    "synthetic-small-boat.json"
+  ]
+}

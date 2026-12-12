@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://two-silences.pages.dev/samples/sample.schema.json",
+  "title": "Two Silences sample passage",
+  "description": "One passage as minute x 25 third-octave band power (linear, uncalibrated, full scale = 1), produced by minute_band_power in src/two_silences/passages.py. Public VTUAD clips or labelled synthetic samples only. src/data/samples.ts enforces the same rules at load time.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "classLabel",
+    "title",
+    "provenance",
+    "sampleRateHz",
+    "durationS",
+    "shipNearby",
+    "backgroundLowBandP95DbFs",
+    "bandCentresHz",
+    "minutes"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "classLabel": { "$ref": "#/$defs/text", "description": "VTUAD class, e.g. Cargo, Tug, Background." },
+    "title": { "$ref": "#/$defs/text" },
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "note"],
+          "properties": {
+            "kind": { "const": "synthetic" },
+            "note": { "$ref": "#/$defs/text", "description": "How the numbers were made; shown next to the sample." }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "clipId", "recordedAt", "hydrophone", "ais"],
+          "properties": {
+            "kind": { "const": "vtuad" },
+            "clipId": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+            "recordedAt": { "type": "string", "format": "date-time" },
+            "hydrophone": { "$ref": "#/$defs/text" },
+            "ais": { "$ref": "#/$defs/text", "description": "AIS context, e.g. one cargo ship inside 4 km, none other inside 6 km." }
+          }
+        }
+      ]
+    },
+    "sampleRateHz": { "type": "integer", "minimum": 1 },
+    "durationS": { "type": "number", "exclusiveMinimum": 0, "description": "At least 60 s per row in minutes." },
+    "shipNearby": { "type": "boolean" },
+    "backgroundLowBandP95DbFs": {
+      "type": ["number", "null"],
+      "maximum": 0,
+      "description": "95th percentile of the 20–200 Hz level of the hydrophone's no-ship clips, dB FS; null if unknown."
+    },
+    "bandCentresHz": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": { "type": "number", "exclusiveMinimum": 0 },
+      "description": "31.6 Hz to 7943.3 Hz, 10^(1.5 + 0.1 i)."
+    },
+    "minutes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "type": "array",
+        "minItems": 25,
+        "maxItems": 25,
+        "items": { "type": ["number", "null"], "minimum": 0 },
+        "description": "Band power per band; null where the band lies above Nyquist."
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}

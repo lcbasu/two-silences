@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two Silences</title>
+<style>
+@page {{ size: A4; margin: 16mm 17mm 16mm 17mm; }}
+body {{ font-family: "Charter", "Georgia", serif; font-size: 10.5pt; line-height: 1.38; color: #1d2433; }}
+.banner {{ font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 7.5pt; color: #6b7280; border-bottom: 0.5pt solid #c9ccd2; padding-bottom: 2mm; margin-bottom: 4mm; }}
+h1 {{ font-size: 17pt; margin: 0 0 1mm; font-weight: 600; }}
+.sub {{ color: #4b5563; margin: 0 0 4mm; }}
+h2 {{ font-size: 11.5pt; margin: 5mm 0 1.5mm; font-weight: 600; break-after: avoid; }}
+p {{ margin: 0 0 2mm; text-align: justify; hyphens: auto; }}
+.abstract {{ background: #f4f2ec; padding: 3mm 4mm; margin-bottom: 3mm; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 1.5mm 0 3mm; break-inside: avoid; }}
+th, td {{ border-bottom: 0.4pt solid #d6d8dc; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }}
+th {{ font-weight: 600; border-bottom: 0.8pt solid #1d2433; }}
+figure {{ margin: 2mm 0 3mm; break-inside: avoid; }}
+figcaption {{ font-size: 8.5pt; color: #4b5563; }}
+.missing {{ color: #b45309; font-style: italic; }}
+code {{ font-size: 8.5pt; }}
+ul {{ margin: 0 0 2mm; padding-left: 5mm; }}
+</style>
+</head>
+<body>
+<div class="banner">For organiser review only · contains results from non-public South African recordings · Zindi Underwater Vessel Noise Challenge · code: github.com/lcbasu/two-silences</div>
+
+<h1>Two Silences</h1>
+<p class="sub">Separating vessel noise from natural ocean noise, and testing it against two dated real-world silences · Lokesh Basu (lcbasu)</p>
+
+<div class="abstract"><p><b>Summary.</b> We estimate, for each 15-minute window of 25 one-third-octave band levels, the share of sound energy contributed by a vessel passage. A gradient-boosted model is trained only on synthetic mixtures of released South African background windows and public VTUAD vessel passages. With two whole stations held out per fold, it scores 1&nbsp;−&nbsp;RMSE&nbsp;=&nbsp;<b>{cv_mean}</b>, against {phys_mean} for an excess-over-floor energy estimate and {const_mean} for a constant. Because a synthetic score alone cannot show the model has learned ships rather than loudness, we pre-registered two predictions about real dated events when traffic stopped, committed before the model saw those periods (commit <code>{prereg_commit}</code>, pushed {prereg_pushed}), and report them below whatever their outcome, with a received-energy baseline, a wind-band control and per-station detection floors. All units are relative acoustic activity, not calibrated pressure.</p></div>
+
+<h2>1. Method</h2>
+<p><b>Backgrounds.</b> Each released recorder is cut, one recorder at a time, into non-overlapping windows of 15 whole-minute observations with at most 20% missing cells. Duty-cycled recorders are allowed gaps of up to 3 hours inside a window, since minute positions are relative to the window. At most 6,000 windows are drawn per station so large stations do not dominate.</p>
+<p><b>Passages.</b> 509 strict-interval VTUAD vessel clips (CC&nbsp;BY&nbsp;4.0) are converted with the organisers' reference <code>minute_band_power</code>, from 0&nbsp;s and from a 20&nbsp;s offset, giving minute × band trajectories. Absolute gain is discarded.</p>
+<p><b>Mixtures.</b> 30% of mixtures add nothing. Otherwise a passage is time-stretched (×0.6–2.0), placed or cropped in the window, given a random spectral tilt and ±1.5&nbsp;dB band jitter, and scaled to an added-to-background energy ratio drawn from −25 to +15&nbsp;dB. Missing background cells stay missing. The target is added energy over total energy in linear units, the challenge definition. The priors were fixed before any submission and were never tuned on the test set.</p>
+<p><b>Model.</b> 375 per-cell levels relative to the window median, the window median, four excess-over-floor energy shares, per-band range statistics, broadband minute contrast and the missing fraction feed a histogram gradient-boosted regressor (600 trees, 63 leaves). It trains in minutes on one laptop CPU; no GPU is used.</p>
+
+<h2>2. Validation on held-out stations</h2>
+<p>Five folds each hide about two stations and 20% of passage clips, so both the background and the vessel are unseen. 6,000 validation mixtures per fold give a standard error of about 0.002, so differences below that are not meaningful.</p>
+<table><tr><th>Held-out stations</th><th>Model</th><th>Excess-over-floor baseline</th><th>Constant</th></tr>{cv_rows}</table>
+<figure>{fig_cv}<figcaption>Figure 1. 1 − RMSE on held-out stations: model, energy baseline and constant.</figcaption></figure>
+<p>{lb_text}</p>
+<p><b>Ablations</b> (same folds, 40,000 training mixtures):</p>
+<table><tr><th>Variant</th><th>Mean 1 − RMSE</th></tr>{abl_rows}</table>
+<p>Window shape carries most of the signal; the energy-floor features alone lose about 0.1. Removing augmentation scores slightly <i>higher</i> here because validation mixtures are drawn from the same narrow prior as training; augmentation is kept because the hidden test mixes passages with changed trajectories and channels, which a synthetic validation set cannot reveal. This is the main open risk in the method.</p>
+
+<h2>3. Two known silences (pre-registered)</h2>
+<p>A model that has learned loudness would follow received energy and wind. A model that has learned ships should drop when ships stop and nature does not. Before applying the model to these periods we committed two predictions (<code>prereg/PREREGISTRATION.md</code>, commit <code>{prereg_commit}</code>): activity is lower during (P1) the Transnet port strike at Richards Bay, 6–20 October 2022, and (P2) the suspension of ship-to-ship bunkering in Algoa Bay, seen at St Croix Island on two recorders. Differences are period B minus period A; positive values mean less activity in the quiet period A. Intervals are 95% day-block bootstrap intervals.</p>
+<table><tr><th></th><th>Test</th><th>A (quiet)</th><th>B (busy)</th><th>Model share B−A</th><th>Energy 63–251 Hz, dB</th><th>Wind 2–8 kHz, dB</th><th>Outcome</th></tr>{ev_rows}</table>
+<p>{ev_interp}</p>
+<figure>{fig_p1}<figcaption>Figure 2. P1, Richards Bay recorder 7005: model share, received-energy baseline and wind control by day.</figcaption></figure>
+<figure>{fig_p2a}<figcaption>Figure 3. P2, switch A: St Croix recorder URN.StCroix, active vs halt, same calendar months.</figcaption></figure>
+<figure>{fig_p2b}<figcaption>Figure 4. P2, switch B: St Croix recorder URN_8321, halt vs resumed, month-matched.</figcaption></figure>
+
+<h2>4. Relative vessel activity by station</h2>
+<p>Mean window share over all sampled windows, with a day-block bootstrap interval. The detection floor is the smallest injected share whose median estimate exceeds the 95th percentile of estimates on that station's own windows with nothing added; below it, the station cannot separate a passage from its background. Simulated RMSE per station uses the final model and is therefore optimistic.</p>
+<table><tr><th>Station</th><th>Windows</th><th>Days</th><th>Activity [95% CI]</th><th>Sim. RMSE</th><th>Floor</th></tr>{st_rows}</table>
+<figure>{fig_st}<figcaption>Figure 5. Relative vessel activity by station, uncalibrated, with detection floors.</figcaption></figure>
+
+<h2>5. Limitations</h2>
+<ul>
+<li>Released backgrounds are not ship-free; the model estimates the share of a <i>vessel-like added passage</i>, which on raw recordings is a relative index, not a count, size or source level.</li>
+<li>Event periods differ in season and wind; the wind control and month matching reduce, but do not remove, that confound. The export clocks are not verified against UTC.</li>
+<li>VTUAD passages come from one Canadian site; South African traffic, depths and propagation differ.</li>
+<li>Station activity uses at most 6,000 sampled windows per station, not every recorded minute.</li>
+</ul>
+
+<h2>6. Reproducibility and data</h2>
+<p>All numbers and figures are produced by <code>python -m two_silences.{{background, passages, train, ablate, events, report}}</code> and <code>writeup/build.py</code> with fixed seeds; dependencies are pinned with uv and tests run in CI. The only external data is VTUAD v1.3.2 (Zenodo 23037895, CC&nbsp;BY&nbsp;4.0), declared on the discussion board. The test set is used for inference only, no window is matched to a released recording or clip, and no AIS data or paid tools are used.</p>
+</body>
+</html>

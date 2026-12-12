@@ -1,0 +1,212 @@
+1
+00:00:00,650 --> 00:00:02,260
+In Algoa Bay, South Africa,
+
+2
+00:00:02,670 --> 00:00:04,980
+ships now refuel each other at sea.
+
+3
+00:00:05,790 --> 00:00:07,670
+Since that began, the African penguins of
+
+4
+00:00:07,690 --> 00:00:09,470
+St Croix Island have fallen by about
+
+5
+00:00:09,490 --> 00:00:11,060
+eighty-five percent.
+
+6
+00:00:13,370 --> 00:00:15,560
+Hydrophones listen to the bay.
+
+7
+00:00:16,510 --> 00:00:18,150
+But a microphone in the sea hears
+
+8
+00:00:18,170 --> 00:00:19,680
+everything at once.
+
+9
+00:00:20,370 --> 00:00:22,220
+Wind, waves, animals,
+
+10
+00:00:22,570 --> 00:00:23,520
+and ships.
+
+11
+00:00:24,760 --> 00:00:26,670
+And loud doesn't mean busy.
+
+12
+00:00:27,400 --> 00:00:28,410
+In two public recordings,
+
+13
+00:00:28,900 --> 00:00:30,640
+the one with no ship nearby is eighteen
+
+14
+00:00:30,660 --> 00:00:33,560
+point six decibels louder than the one
+
+15
+00:00:33,580 --> 00:00:35,070
+with a cargo ship close by.
+
+16
+00:00:35,920 --> 00:00:37,530
+Counting decibels counts weather.
+
+17
+00:00:39,630 --> 00:00:42,300
+Two Silences asks a better question.
+
+18
+00:00:43,010 --> 00:00:45,200
+How much of this sound comes from ships?
+
+19
+00:00:46,940 --> 00:00:49,120
+Every minute becomes twenty-five frequency
+
+20
+00:00:49,140 --> 00:00:50,090
+bands.
+
+21
+00:00:50,860 --> 00:00:52,600
+Here's a public recording from Canada's
+
+22
+00:00:52,620 --> 00:00:54,860
+Strait of Georgia, converted right in the
+
+23
+00:00:54,880 --> 00:00:55,830
+browser.
+
+24
+00:00:56,220 --> 00:00:58,260
+Watch the ship's sound rise in the low
+
+25
+00:00:58,280 --> 00:00:59,230
+bands.
+
+26
+00:01:02,270 --> 00:01:03,600
+To separate ship from sea,
+
+27
+00:01:03,890 --> 00:01:06,430
+we mix real ship recordings into quiet sea
+
+28
+00:01:06,450 --> 00:01:07,840
+at known strengths.
+
+29
+00:01:08,470 --> 00:01:10,290
+So the model learns the shape of a passing
+
+30
+00:01:10,310 --> 00:01:12,380
+ship, not just its loudness.
+
+31
+00:01:13,720 --> 00:01:15,250
+Every window gets a ship share,
+
+32
+00:01:15,540 --> 00:01:16,870
+from zero to one.
+
+33
+00:01:17,500 --> 00:01:19,060
+Averages carry ninety-five percent
+
+34
+00:01:19,080 --> 00:01:20,030
+intervals.
+
+35
+00:01:20,140 --> 00:01:22,090
+And below a station's detection floor,
+
+36
+00:01:22,400 --> 00:01:24,190
+it says so, instead of guessing.
+
+37
+00:01:25,820 --> 00:01:27,470
+Then, the real test.
+
+38
+00:01:28,900 --> 00:01:31,400
+Twice, ships went quiet on South Africa's
+
+39
+00:01:31,420 --> 00:01:32,370
+coast.
+
+40
+00:01:32,720 --> 00:01:34,230
+A port strike at Richards Bay,
+
+41
+00:01:34,780 --> 00:01:36,540
+and a pause in refuelling beside the
+
+42
+00:01:36,560 --> 00:01:37,510
+penguins.
+
+43
+00:01:38,660 --> 00:01:40,250
+Before scoring a single minute,
+
+44
+00:01:40,440 --> 00:01:42,300
+we committed what a working model must
+
+45
+00:01:42,320 --> 00:01:43,270
+show.
+
+46
+00:01:43,580 --> 00:01:45,850
+A failure gets reported as a failure.
+
+47
+00:01:47,890 --> 00:01:49,470
+Those recordings belong to the challenge
+
+48
+00:01:49,490 --> 00:01:52,210
+organisers, so the results go to them,
+
+49
+00:01:52,230 --> 00:01:53,180
+in the write-up.
+
+50
+00:01:54,370 --> 00:01:55,680
+Two Silences.
+
+51
+00:01:56,230 --> 00:01:57,820
+Public data, open code,
+
+52
+00:01:57,950 --> 00:01:59,600
+and a test written down first.
+
+53
+00:02:00,150 --> 00:02:01,530
+Run it yourself, on GitHub.
+
