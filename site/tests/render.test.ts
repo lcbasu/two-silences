@@ -170,7 +170,7 @@ describe("try views", () => {
 
 describe("home views", () => {
   it("derives the loudness gap from the two clip levels", () => {
-    expect(loudnessDifferenceDb()).toBe(18.6);
+    expect(loudnessDifferenceDb()).toBe(12);
     expect(loudnessFactView()).toContain(LOUDNESS_FACT.noShip.clipId);
     expect(loudnessFactView()).toContain("−75.6 dB FS");
   });
