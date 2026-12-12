@@ -40,6 +40,7 @@ ul {{ margin: 0 0 2mm; padding-left: 5mm; }}
 <p>Five folds each hide about two stations and 20% of passage clips, so both the background and the vessel are unseen. 6,000 validation mixtures per fold give a standard error of about 0.002, so differences below that are not meaningful.</p>
 <table><tr><th>Held-out stations</th><th>Model</th><th>Excess-over-floor baseline</th><th>Constant</th></tr>{cv_rows}</table>
 <figure>{fig_cv}<figcaption>Figure 1. 1 − RMSE on held-out stations: model, energy baseline and constant.</figcaption></figure>
+<p>{lb_text}</p>
 <p><b>Ablations</b> (same folds, 40,000 training mixtures):</p>
 <table><tr><th>Variant</th><th>Mean 1 − RMSE</th></tr>{abl_rows}</table>
 <p>Window shape carries most of the signal; the energy-floor features alone lose about 0.1. Removing augmentation scores slightly <i>higher</i> here because validation mixtures are drawn from the same narrow prior as training; augmentation is kept because the hidden test mixes passages with changed trajectories and channels, which a synthetic validation set cannot reveal. This is the main open risk in the method.</p>

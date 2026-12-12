@@ -76,6 +76,17 @@ def main() -> None:
         f"<td>{floor_text(fl[r['station']]['floor'])}</td></tr>"
         for r in rep["stations"]
     )
+    lb = json.loads((OUT / "leaderboard.json").read_text()) if (OUT / "leaderboard.json").exists() else {}
+    lb_text = (
+        "Public leaderboard (30% of the hidden test): "
+        + ", ".join(f"variant {k} {v:.4f}" for k, v in sorted(lb.items()))
+        + f". The gap to the synthetic {mean('score'):.3f}, unchanged when a pre-declared second simulator moved the "
+        "empty-window rate, loudness and stretch priors, says the organisers' controlled additions differ from our "
+        "mixtures structurally (passage sources or construction), not in those priors. They have not disclosed the "
+        "recipe; we report the gap rather than tune to the test set."
+        if lb
+        else "Public leaderboard score: not yet available."
+    )
     diffs = [e["share_diff_B_minus_A"] for e in events if e.get("share_diff_B_minus_A")]
     floors = [r["floor"] for r in rep["floor"] if r["floor"] is not None]
     n_pos = sum(d[0] > 0 for d in diffs)
@@ -95,7 +106,7 @@ def main() -> None:
         cv_rows=cv_rows, abl_rows=abl_rows or "<tr><td colspan=2>not run</td></tr>", ev_rows=ev_rows, st_rows=st_rows,
         fig_cv=img("fig_cv.png"), fig_p1=img("fig_event_P1.png"), fig_p2a=img("fig_event_P2A.png"),
         fig_p2b=img("fig_event_P2B.png"), fig_st=img("fig_stations.png"),
-        prereg_commit=PREREG["commit"], prereg_pushed=PREREG["pushed"], ev_interp=ev_interp,
+        prereg_commit=PREREG["commit"], prereg_pushed=PREREG["pushed"], ev_interp=ev_interp, lb_text=lb_text,
     )  # fmt: skip
     BUILD.mkdir(parents=True, exist_ok=True)
     (BUILD / "two-silences.html").write_text(html)
