@@ -22,8 +22,8 @@ export const WRITEUP_DUE = "13 Dec 2026";
  * Source: VTUAD clip statistics used for the mocks (mocks.html, screen 2).
  */
 export const LOUDNESS_FACT = {
-  noShip: { clipId: "7e79836d45191f0c", levelDbFs: -54.8 }, // rms_dbfs, VTUAD clip_acoustic_stats.csv
-  cargo: { clipId: "417721023d40f969", levelDbFs: -66.8 }, // rms_dbfs, VTUAD clip_acoustic_stats.csv
+  noShip: { clipId: "7e79836d45191f0c", levelDbFs: -57.0 }, // band_db_200_1k, VTUAD clip_acoustic_stats.csv
+  cargo: { clipId: "417721023d40f969", levelDbFs: -75.6 }, // band_db_200_1k, VTUAD clip_acoustic_stats.csv
 } as const;
 
 export function loudnessDifferenceDb(fact: typeof LOUDNESS_FACT = LOUDNESS_FACT): number {

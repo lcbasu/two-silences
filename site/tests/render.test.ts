@@ -170,15 +170,15 @@ describe("try views", () => {
 
 describe("home views", () => {
   it("derives the loudness gap from the two clip levels", () => {
-    expect(loudnessDifferenceDb()).toBe(12);
+    expect(loudnessDifferenceDb()).toBe(18.6);
     expect(loudnessFactView()).toContain(LOUDNESS_FACT.noShip.clipId);
     expect(loudnessFactView()).toContain("−75.6 dB FS");
   });
 
   it("says a result is pending rather than showing a placeholder number", () => {
     expect(VALIDATION.rocAuc).toBeNull();
-    expect(kpisView(VALIDATION)).toContain("Published with the write-up");
-    expect(validationPanelView(VALIDATION)).toContain("appear here once the scored run is published");
+    expect(kpisView(VALIDATION)).toContain("Not run yet");
+    expect(validationPanelView(VALIDATION)).toContain("appear here once that scoring run is done");
   });
 
   it("shows the score and per-class chart once they are filled in", () => {

@@ -40,7 +40,7 @@ export function stripView(r: Recording): string {
   );
 }
 
-const PENDING = `<span class="pending">Published with the write-up</span>`;
+const PENDING = `<span class="pending">Not run yet</span>`;
 
 export function kpisView(v: ValidationSummary): string {
   const auc =
@@ -58,7 +58,7 @@ export function validationPanelView(v: ValidationSummary): string {
   if (v.perClass === null) {
     return (
       `<div class="empty">Per-class results on the ${v.heldOutRecordings} held-out VTUAD recordings appear here ` +
-      `once the scored run is published with the write-up on ${WRITEUP_DUE}.</div>`
+      `once that scoring run is done. Scores on held-out South African stations go to the organisers in the write-up on ${WRITEUP_DUE}.</div>`
     );
   }
   return validationChartSvg(v.perClass);
