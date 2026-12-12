@@ -119,3 +119,51 @@ def test_bootstrap_difference_and_band_level():
     assert diff == pytest.approx(0.3) and lo == pytest.approx(0.3) and hi == pytest.approx(0.3)
     w = np.full((2, N_MINUTES, N_BANDS), 60.0, np.float32)
     assert band_db(w, [0, 1])[0] == pytest.approx(60 + 10 * np.log10(2))
+
+
+class _ConstModel:
+    def __init__(self, value: float):
+        self.value = value
+
+    def predict(self, x):
+        return np.full(len(x), self.value)
+
+
+def _bg_npz(world):
+    bg, _ = world
+    return {
+        "x": bg,
+        "station": np.repeat(np.array(["1 A", "2 B"]), len(bg) // 2),
+        "t": np.array([str(pd.Timestamp("2024-01-01") + pd.Timedelta(hours=7 * i)) for i in range(len(bg))]),
+    }
+
+
+def test_station_activity_reports_mean_and_interval(world):
+    from two_silences.report import station_activity
+
+    rows = station_activity(_ConstModel(0.25), _bg_npz(world), np.random.default_rng(0))
+    assert [r["station"] for r in rows] == ["1 A", "2 B"]
+    assert all(r["activity"] == pytest.approx(0.25) and r["ci"][0] <= 0.25 <= r["ci"][1] for r in rows)
+
+
+def test_a_blind_model_has_no_detection_floor(world):
+    from two_silences.report import detection_floor
+
+    _, trajs = world
+    rows = detection_floor(_ConstModel(0.0), _bg_npz(world), trajs, np.random.default_rng(0), n=300)
+    assert all(r["floor"] is None for r in rows)
+
+
+def test_figures_are_written(tmp_path, monkeypatch, world):
+    from two_silences import report
+
+    monkeypatch.setattr(report, "OUT", tmp_path)
+    cv = [{"held_stations": ["1 A", "2 B"], "score": 0.9, "physics": 0.5, "constant": 0.6}]
+    report.fig_cv(cv)
+    act = [{"station": "1 A", "activity": 0.2, "ci": [0.1, 0.3]}]
+    report.fig_stations(act, [{"station": "1 A", "floor": None}], pd.DataFrame())
+    ev = [{"id": "P1", "name": "t", "A": {"label": "a"}, "share_diff_B_minus_A": [0.1, [0.05, 0.15]]}]
+    daily = pd.DataFrame({"test": "P1", "period": ["a", "b"], "day": ["2024-01-01", "2024-01-02"],
+                          "share": [0.1, 0.2], "ship_db": [80, 82], "wind_db": [70, 70]})  # fmt: skip
+    report.fig_events(daily, ev)
+    assert {p.name for p in tmp_path.iterdir()} == {"fig_cv.png", "fig_stations.png", "fig_event_P1.png"}

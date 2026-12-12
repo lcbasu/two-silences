@@ -39,3 +39,6 @@ ignore = ["E741", "RUF001", "RUF002", "RUF003"]
 testpaths = ["tests"]
 addopts = "-q --cov=two_silences --cov-report=term-missing --cov-fail-under=60"
 
+
+[tool.coverage.report]
+exclude_also = ["def main\\(", "if __name__ == .__main__.:"]
