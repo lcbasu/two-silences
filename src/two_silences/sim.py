@@ -9,6 +9,9 @@ import numpy as np
 from .bands import FREQ, N_BANDS, N_MINUTES
 
 PRIOR = dict(p_zero=0.30, snr_db=(-25.0, 15.0), tilt=(-0.8, 0.8), jitter_db=1.5, stretch=(0.6, 2.0))
+# Variant B, pre-declared in prereg/PREREGISTRATION.md before its public score.
+PRIOR_B = dict(p_zero=0.10, snr_db=(-10.0, 25.0), tilt=(-0.8, 0.8), jitter_db=1.5, stretch=(0.8, 1.5))
+PRIORS = {"A": PRIOR, "B": PRIOR_B}
 
 
 def place(traj, rng, stretch):
