@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Try a recording · Two Silences</title>
+    <meta
+      name="description"
+      content="See the 25 third-octave band levels the Two Silences model reads, for public sample passages or a WAV converted in your browser."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/pages/try.ts"></script>
+  </head>
+  <body>
+    <header class="tsnav">
+      <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16h3l1.6-7 1.6 14 1.6-10 1.2 3h5l1.6-8 1.6 15 1.6-11 1.2 4H30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Two Silences</span></a>
+      <nav aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/try/" aria-current="page">Try a recording</a>
+        <a href="/#write-up">The write-up</a>
+        <a href="https://github.com/lcbasu/two-silences">Code</a>
+      </nav>
+      <span class="tsdata">Public data only · VTUAD, Strait of Georgia</span>
+    </header>
+    <div class="exp">
+      <aside class="clist" aria-labelledby="samples-title">
+        <h2 class="clh" id="samples-title">Sample passages</h2>
+        <ul id="sample-list"></ul>
+        <a class="btn cup" href="#upload">
+          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>
+          Upload your own WAV
+        </a>
+      </aside>
+      <main class="emain" id="main" aria-live="polite"></main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,809 @@
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+/* Tokens from the approved mocks (mocks.html, screens 1–9). */
+:root {
+  --paper: #f7f4ec;
+  --paper-2: #f3efe5;
+  --paper-3: #efe9db;
+  --white: #fff;
+  --ink: #17140c;
+  --ink2: #4a4538;
+  --ink3: #7a7466;
+  --rule: #e4dfd3;
+  --rule-2: #ddd6c6;
+  --rule-3: #cfc8b8;
+  --pet: #0b4f5c;
+  --skel: #e6e0d2;
+  --err-border: #d9b9b2;
+  --err-bg: #fbf3f1;
+  --err-ink: #9c3a2c;
+  --serif: "Source Serif 4 Variable", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", Inter, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --gutter: 40px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+.drop:focus-within {
+  outline: 2px solid var(--pet);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.ic {
+  vertical-align: -3px;
+  flex: none;
+}
+
+.mark {
+  width: 26px;
+  height: 26px;
+  color: var(--pet);
+  flex: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+svg.fig {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--sans);
+}
+
+/* ---------- navigation ---------- */
+.tsnav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tsnav nav {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+.tsnav nav a {
+  text-decoration: none;
+}
+
+.tsnav nav a:hover,
+.tsnav nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tsdata {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink3);
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+/* ---------- buttons ---------- */
+.tscta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid var(--rule-3);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn.p {
+  background: var(--pet);
+  border-color: var(--pet);
+  color: var(--white);
+}
+
+/* ---------- home ---------- */
+.tshero {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 40px;
+  align-items: center;
+  padding: 48px var(--gutter) 28px;
+}
+
+.tsk {
+  font-size: 13px;
+  color: var(--pet);
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+
+.tshero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+}
+
+.tslede {
+  font-size: 17px;
+  color: var(--ink2);
+  max-width: 520px;
+  margin: 0 0 22px;
+}
+
+.tsfine {
+  font-size: 12.5px;
+  color: var(--ink3);
+  margin: 18px 0 0;
+}
+
+svg.art {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  font-family: var(--sans);
+}
+
+.tsstrip {
+  padding: 6px var(--gutter) 36px;
+}
+
+.tsstrip-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink2);
+  margin: 0 0 6px;
+}
+
+.tsstrip svg.fig {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+
+main h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+main h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+
+.tsprob,
+.tshow,
+.tsproof,
+.tswrite,
+.tscta2 {
+  padding: 44px var(--gutter);
+  border-top: 1px solid var(--rule);
+}
+
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.tri p,
+.steps p {
+  color: var(--ink2);
+  margin: 0;
+  font-size: 14px;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 30px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 24px;
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+
+.fact b {
+  color: var(--ink);
+}
+
+.fact-n {
+  font-family: var(--serif);
+  font-size: 44px;
+  color: var(--pet);
+  line-height: 1;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.steps li {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.steps .sn {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink3);
+}
+
+.mini {
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  display: block;
+}
+
+.tsproof {
+  display: grid;
+  grid-template-columns: 1fr 540px;
+  gap: 40px;
+}
+
+.tsproof p {
+  color: var(--ink2);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.kpis div {
+  border-top: 1px solid var(--ink);
+  padding-top: 8px;
+}
+
+.kpis b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 30px;
+}
+
+.kpis span {
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+
+.kpis .pending {
+  display: block;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.25;
+  padding: 6px 0;
+  color: var(--ink2);
+}
+
+.tsp-r svg.fig,
+.tsp-r .empty {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 172px;
+  color: var(--ink3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.tswrite {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 44px;
+  background: var(--paper-3);
+}
+
+.tswrite p {
+  color: var(--ink2);
+  max-width: 560px;
+}
+
+.note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.tl {
+  list-style: none;
+  margin: 0;
+  border-left: 1px solid var(--rule-3);
+  padding: 0 0 0 20px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.tli {
+  position: relative;
+  display: grid;
+  font-size: 13.5px;
+}
+
+.tli::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--pet);
+}
+
+.tli span {
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.tli em {
+  font-style: normal;
+  color: var(--ink2);
+  font-size: 12.5px;
+}
+
+.tscta2 {
+  text-align: center;
+}
+
+.tscta2 p {
+  color: var(--ink2);
+}
+
+.tscta2 .tscta {
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cmd {
+  display: inline-block;
+  max-width: 100%;
+  text-align: left;
+  background: var(--ink);
+  color: #ede8da;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 6px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tsfoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 18px var(--gutter);
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.tsfoot span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--serif);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.tsfoot .mark {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- try a recording ---------- */
+.exp {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: calc(100vh - 64px);
+}
+
+.clist {
+  border-right: 1px solid var(--rule);
+  padding: 14px 0;
+  background: var(--paper-2);
+}
+
+.clh {
+  font-size: 12px;
+  color: var(--ink3);
+  padding: 0 16px 10px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.clist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ci {
+  display: grid;
+  padding: 10px 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ci:hover {
+  background: var(--paper);
+}
+
+.ci code {
+  font-size: 11.5px;
+  color: var(--ink3);
+}
+
+.ci em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+.ci.on {
+  background: var(--white);
+}
+
+.ci.on span {
+  font-weight: 600;
+  color: var(--pet);
+}
+
+.cup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 16px 0;
+  justify-content: center;
+}
+
+.emain {
+  padding: 20px 28px 40px;
+  min-width: 0;
+}
+
+.ehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.ehead h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0;
+}
+
+.ehead p {
+  font-size: 12.5px;
+  color: var(--ink2);
+  margin: 4px 0 0;
+}
+
+.epanel {
+  margin-top: 14px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.eplab {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink2);
+  margin-bottom: 4px;
+}
+
+.eplab span + span {
+  color: var(--ink3);
+}
+
+.eres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.eres div {
+  border-top: 1px solid var(--ink);
+  padding-top: 6px;
+  display: grid;
+}
+
+.eres span {
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.eres b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.eres em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+.ehow {
+  font-size: 12px;
+  color: var(--ink3);
+  margin: 14px 0 0;
+}
+
+.ms-t {
+  margin: 0 0 8px;
+  color: var(--ink2);
+}
+
+.ms-s {
+  color: var(--ink3);
+  margin: 8px 0;
+}
+
+.skel {
+  height: 10px;
+  background: var(--skel);
+  border-radius: 3px;
+  margin: 6px 0;
+}
+
+.skel.w80 {
+  width: 80%;
+}
+
+.skel.w60 {
+  width: 60%;
+}
+
+.skel.blk {
+  height: 140px;
+}
+
+progress.prog {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--skel);
+  color: var(--pet);
+}
+
+progress.prog::-webkit-progress-bar {
+  background: var(--skel);
+  border-radius: 2px;
+}
+
+progress.prog::-webkit-progress-value {
+  background: var(--pet);
+  border-radius: 2px;
+}
+
+progress.prog::-moz-progress-bar {
+  background: var(--pet);
+  border-radius: 2px;
+}
+
+.ms-note,
+.ms-err {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 14px;
+  background: var(--white);
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--ink2);
+  line-height: 1.45;
+  font-size: 13px;
+}
+
+.ms-err {
+  border-color: var(--err-border);
+  background: var(--err-bg);
+}
+
+.ms-err .ic {
+  color: var(--err-ink);
+}
+
+.drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 28px 20px;
+  border: 1px dashed var(--rule-3);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink2);
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop:hover {
+  border-color: var(--pet);
+}
+
+.drop .ic {
+  color: var(--pet);
+}
+
+.drop em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 980px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .tshero,
+  .tsproof,
+  .tswrite,
+  .exp {
+    grid-template-columns: 1fr;
+  }
+
+  .tsnav {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .tsnav nav {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .tsdata {
+    margin-left: 0;
+  }
+
+  .clist {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 680px) {
+  .tri,
+  .steps,
+  .kpis,
+  .eres,
+  .fact {
+    grid-template-columns: 1fr;
+  }
+
+  .tshero h1 {
+    font-size: 34px;
+  }
+
+  .tsfoot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
