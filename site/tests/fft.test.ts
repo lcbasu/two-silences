@@ -18,7 +18,8 @@ function naiveDft(re: Float64Array, im: Float64Array): { re: Float64Array; im: F
 
 function expectClose(actual: Float64Array, expected: Float64Array, tolerance = 1e-9): void {
   expect(actual.length).toBe(expected.length);
-  actual.forEach((v, i) => expect(Math.abs(v - (expected[i] as number))).toBeLessThan(tolerance));
+  // <= so that tolerance 0 means "bit-identical" rather than "impossible"
+  actual.forEach((v, i) => expect(Math.abs(v - (expected[i] as number))).toBeLessThanOrEqual(tolerance));
 }
 
 describe("Radix2Fft", () => {

@@ -71,7 +71,10 @@ describe("minuteBandPower", () => {
     const shifted = noise.map((v) => v + 0.5);
     const a = convert(noise)[0] as Float64Array;
     const b = convert(shifted)[0] as Float64Array;
-    a.forEach((v, i) => expect(b[i]).toBeCloseTo(v, 12));
+    a.forEach((v, i) => {
+      if (Number.isNaN(v)) expect(b[i]).toBeNaN(); // bands above Nyquist stay empty in both
+      else expect(b[i]).toBeCloseTo(v, 12);
+    });
   });
 
   it("averages minutes separately: a louder second minute reads louder", () => {
