@@ -88,7 +88,7 @@ def fig_events(events_daily: pd.DataFrame, events: list[dict]) -> None:
                 g = g.set_index("day")[[c]].asfreq("D")  # missing days become gaps, never bridged by a line
                 ax.plot(g.index, g[c], "o-", ms=2.5, lw=0.8, color=colour, label=per)
             ax.set_ylabel(lab, fontsize=7)
-        axes[0].legend(frameon=False, fontsize=7, loc="upper right")
+        handles, labels = axes[0].get_legend_handles_labels()
         axes[-1].xaxis.set_major_locator(mdates.AutoDateLocator(maxticks=8))
         axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%d %b %Y"))
         diff = ev.get("share_diff_B_minus_A")
@@ -96,7 +96,8 @@ def fig_events(events_daily: pd.DataFrame, events: list[dict]) -> None:
         if diff:
             title += f"  ·  difference (B-A) {diff[0]:+.3f}, 95% CI [{diff[1][0]:+.3f}, {diff[1][1]:+.3f}]"
         axes[0].set_title(title, fontsize=8, loc="left", color=INK)
-        fig.tight_layout()
+        fig.tight_layout(rect=(0, 0.05, 1, 1))
+        fig.legend(handles, labels, frameon=False, fontsize=7, ncols=2, loc="lower center")
         fig.savefig(OUT / f"fig_event_{ev['id']}.png")
         plt.close(fig)
 
@@ -107,7 +108,7 @@ def fig_cv(cv: list[dict]) -> None:
     for off, key, colour, lab in ((-0.25, "score", ACCENT, "model"), (0, "physics", INK, "excess-over-floor"),
                                   (0.25, "constant", MUTED, "constant")):  # fmt: skip
         ax.bar(x + off, [r[key] for r in cv], 0.25, color=colour, label=lab)
-    ax.set_xticks(x, [" + ".join(s.split(" ", 1)[1] for s in r["held_stations"]) for r in cv], fontsize=6.5)
+    ax.set_xticks(x, ["\n".join(s.split(" ", 1)[1] for s in r["held_stations"]) for r in cv], fontsize=6.5)
     ax.set_ylabel("1 - RMSE on held-out stations")
     ax.set_ylim(0, 1)
     ax.legend(frameon=False, ncols=3, fontsize=7)
